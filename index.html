@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>[hidden]{display:none!important}.btn.mini{padding:5px 12px;font-size:13px}.btn.alt.mini{color:var(--em)}#newBtn{background:var(--em);border-color:var(--em);color:#fff}.tick{width:22px;height:22px}#panel h2{font-size:1.7rem}
+</style>
+<title>Noor e Quraan Academy</title>
+<meta name="claude:search" content="Website for Noor e Quraan Academy, an online Quran academy. Visitors read about courses such as Aalima, Tajweed, Hifz and Tafseer, fill an admission form sent by WhatsApp, and preview demo student, teacher and admin screens. Emerald green and gold with Islamic geometric patterns.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: sticky emerald header, one view per page via #hash, arched hero and course cards */
+:root{--em:#0b5d45;--deep:#063528;--gold:#c9a227;--goldsoft:#ecd98f;--ivory:#f8f6ee;--card:#fff;--ink:#14271f;--mute:#52665c;--line:#e0dac4;
+--or:#d9760c;--night:#0d131b;--d:'Cormorant Garamond',Georgia,serif;--b:'Inter','Plus Jakarta Sans',system-ui,sans-serif;--a:'Amiri',serif;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23c9a227' stroke-opacity='.22'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 var(--b)}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.5rem)}h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--em)}h3{font-size:1.25rem;color:var(--em)}
+p{margin:0 0 1em}a{color:var(--em)}
+.wrap{max-width:1060px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--deep);border-bottom:3px solid var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font:1.25rem var(--d);color:var(--goldsoft);text-decoration:none}
+#menu{display:none;background:none;border:1px solid var(--gold);color:var(--goldsoft);padding:6px 14px;font:600 14px var(--b);border-radius:4px}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:6px 9px;border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--goldsoft);border-color:var(--gold)}
+@media(max-width:900px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav a{padding:10px 4px}}
+.hero,.title{background:var(--pat),linear-gradient(160deg,var(--em),var(--deep));color:#fff;text-align:center}
+.hero{padding-block:44px 56px}.title{padding-block:30px}.title h1{margin:0;color:var(--goldsoft);font-size:clamp(1.8rem,5vw,2.6rem)}
+.arch{max-width:720px;margin:auto;border:2px solid var(--gold);border-radius:360px 360px 8px 8px;padding:64px 20px 32px;background:rgba(6,53,40,.82)}
+.ar{font-family:var(--a);direction:rtl;font-size:1.8rem;color:var(--goldsoft);line-height:1.9;margin:0 0 .4em}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-block;background:var(--gold);color:#1d1600;border:2px solid var(--gold);border-radius:4px;padding:11px 22px;font:800 15px var(--b);text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:inherit}
+section{padding-block:44px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+.course{border-radius:120px 120px 8px 8px;border-top:4px solid var(--gold);text-align:center;padding-top:30px;display:flex;flex-direction:column}
+.course .ar{color:var(--em);font-size:1.6rem}.course p:not(.ar){flex:1;color:var(--mute)}
+ol.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;border-top:3px solid var(--gold);padding-top:10px}
+ol.steps li::before{content:counter(s);font:1.8rem var(--d);color:var(--em);display:block}
+form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+label{display:grid;gap:4px;font-weight:600;font-size:14px;align-content:start}
+input,select,textarea{font:16px var(--b);padding:10px;border:1px solid #b9b39c;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.full{grid-column:1/-1}.narrow{max-width:460px;margin:auto}.narrow form{grid-template-columns:1fr}
+.note{background:#fdf5d6;border:1px solid var(--gold);border-radius:6px;padding:10px 14px;font-size:14px}
+pre{white-space:pre-wrap;background:#eef4f0;padding:12px;border-radius:6px;font:14px/1.6 var(--b)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--em)}
+.num{font:2rem var(--d);color:var(--em);display:block}
+.meter{height:8px;background:#e8e4d3;border-radius:4px}.meter i{display:block;height:100%;background:var(--em);border-radius:4px}
+footer{background:var(--deep);color:#dce8e1;padding-block:28px 96px;border-top:3px solid var(--gold);font-size:14px}footer a{color:var(--goldsoft)}
+.wa{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:11;display:flex;gap:8px;align-items:center;background:#128c4b;color:#fff;border-radius:40px;padding:12px 18px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px #0004}
+.wa svg{width:22px;height:22px;fill:currentColor}
+header{border-bottom-color:var(--or);background:linear-gradient(90deg,#0b4a37,#146049)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;min-width:0}.brand svg{width:40px;height:40px;flex:none}
+.brand small{display:block;font:600 10px var(--b);letter-spacing:.14em;color:var(--goldsoft)}
+.head-r{display:flex;gap:8px;align-items:center;margin-left:auto}
+.lang{display:flex;background:#ffffff1f;border-radius:30px;padding:3px}
+.lang button{border:0;background:none;color:#fff;border-radius:30px;padding:4px 10px;font:700 13px var(--b);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+#menu{display:block;border-radius:30px}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav a{padding:10px 4px}
+.btn{border-radius:14px}.card{border-radius:18px;box-shadow:0 4px 16px #0b3a2a0f}.course{border-radius:120px 120px 18px 18px}
+.night{background:linear-gradient(180deg,#0d131b,#1d2c3b 60%,#2b3a46);color:#fff;text-align:center;position:relative;overflow:hidden}
+.night .wrap{position:relative;z-index:1;padding-top:32px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--goldsoft);border-radius:30px;padding:6px 18px;font-weight:700;font-size:13px;letter-spacing:.08em;box-shadow:0 0 18px #c9a22766}
+.night .ar{font-size:clamp(1.8rem,7vw,3rem);color:#ffc21a;margin-top:18px;text-shadow:0 0 18px #ffb00055}
+.night h1{max-width:760px;margin:0 auto .5em;font-size:clamp(2.4rem,9vw,4rem)}.night h1 span{display:block;color:#f08c14}
+.night .btn.alt{color:#fff}
+.ticks{display:flex;flex-direction:column;align-items:center;gap:10px;list-style:none;padding:0;margin:26px 0 0}
+.ticks li{background:#0008;border:1px solid #fff2;border-radius:40px;padding:9px 20px;font-weight:600;font-size:14px}
+.ticks li::before{content:"\2713";display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--or);margin-right:10px}
+.dome{display:block;width:100%;max-width:620px;margin:18px auto 0}
+.wa{background:#25d366;width:60px;height:60px;padding:0;justify-content:center;border-radius:50%;font-size:0}.wa svg{width:32px;height:32px}
+.modal{position:fixed;inset:0;z-index:20;background:#000c;display:grid;place-items:center;padding:20px}
+.pop{background:var(--pat),#fdfdfa;border:4px solid var(--or);border-radius:28px;padding:30px 22px;max-width:380px;width:100%;text-align:center}
+.pop h2{color:var(--deep)}.pop .btn{display:block;background:var(--em);border-color:var(--em);color:#fff;margin:18px 0 8px}
+.link{background:none;border:0;color:var(--mute);font:600 15px var(--b);cursor:pointer;padding:8px}
+.greet{background:var(--pat),linear-gradient(135deg,#135c45,#0a4433);color:#fff;border-radius:26px;padding:22px}
+.greet .ar{font-size:1.15rem;margin:0}.greet h2{color:#fff;margin:0;font-size:2.2rem}.greet p{margin:0;color:#dce8e1}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:30px 0 14px;flex-wrap:wrap}.sec h2{margin:0;color:var(--ink)}
+.slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.slot{scroll-snap-align:start;flex:0 0 min(300px,85%);min-width:0;border-radius:22px;padding:18px;color:#231500;background:linear-gradient(135deg,#fbd35a,#d9760c 70%,#b85a08)}
+.slot b{display:block;font-size:18px}.slot .btn{background:#241605;border-color:#241605;color:#ffd97a;padding:8px 16px}
+.slot .foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-weight:700;font-size:18px}
+.live{display:inline-block;background:#dc2f2f;color:#fff;border-radius:30px;padding:3px 12px;font-size:12px;font-weight:700}
+.chip{display:inline-block;background:#fbe7f3;color:#8d2a6b;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:600}
+.room{margin-bottom:14px}.room h3{font-family:var(--b);font-size:18px;color:var(--ink);margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.room summary{cursor:pointer;color:var(--em);font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+.night .ar{font-family:'Noto Nastaliq Urdu','Amiri',serif;line-height:2.3}[lang=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
+</style>
+
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#063528" stroke="#c9a227" stroke-width="2"/><path d="M12 31q6-4 12 0 6-4 12 0v-12q-6-4-12 0-6-4-12 0zM24 19v12" fill="none" stroke="#ecd98f" stroke-width="2"/><path d="M24 7l2 4 4 1-4 2-2 3-2-3-4-2 4-1z" fill="#c9a227"/></svg><span>Noor e Quraan Academy<small>ONLINE ISLAMIC INSTITUTE</small></span></a>
+<div class="head-r"><div class="lang" role="group" aria-label="Language"><button data-lang="rom" aria-pressed="true">Roman</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="ur" aria-pressed="false">اردو</button><button data-lang="hi" aria-pressed="false">हिं</button></div>
+<button id="menu" aria-expanded="false" aria-label="Menu">&#9776;</button></div>
+<nav id="nav">
+<a href="#home">Home</a><a href="#about">About Us</a><a href="#courses">Courses</a><a href="#live-classes">Live Classes</a><a href="#admission">Admission</a><a href="#contact">Contact Us</a><a href="#student-login">Student Login</a><a href="#teacher-login">Teacher Login</a><a href="#admin">Admin</a>
+</nav></div></header>
+<main>
+
+<div data-page="home">
+<div class="night"><div class="wrap">
+<span class="badge" data-t="badge">ADMISSIONS OPEN</span>
+<p class="ar" lang="ar">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ</p>
+<h1><b data-t="h1">Learn Deen online from anywhere</b><span data-t="h2">in the world</span></h1>
+<p data-t="sub">Quran and Islamic courses from your own home, with a teacher who listens to every lesson.</p>
+<div class="row"><a class="btn" href="#admission" data-t="join">Join now</a><a class="btn alt" href="#courses" data-t="more">View courses</a></div>
+<ul class="ticks"><li data-t="t1">8 Islamic courses</li><li data-t="t2">Live online classes</li><li data-t="t3">Easy admission on WhatsApp</li></ul>
+</div>
+<svg class="dome" viewBox="0 0 600 260" aria-hidden="true"><g fill="#c9a227"><path d="M298 0h4v60h-4z"/><circle cx="300" cy="22" r="7"/><circle cx="300" cy="42" r="10"/></g><path d="M150 230C150 140 230 130 300 55c70 75 150 85 150 175z" fill="#1c7a53"/><g fill="none" stroke="#0f4d35" stroke-width="2"><path d="M300 55C270 110 215 150 215 230M300 55v175M300 55c30 55 85 95 85 175"/></g><path d="M135 228h330v32H135z" fill="#d8d0b8"/><g fill="#3b4a45"><path d="M170 260v-15a10 10 0 0 1 20 0v15zM230 260v-15a10 10 0 0 1 20 0v15zM290 260v-15a10 10 0 0 1 20 0v15zM350 260v-15a10 10 0 0 1 20 0v15zM410 260v-15a10 10 0 0 1 20 0v15z"/></g><path d="M40 260V120l15-35 15 35v140zM530 260V120l15-35 15 35v140z" fill="#cfc6aa"/></svg>
+</div>
+<section class="wrap" style="text-align:center">
+<p class="ar" lang="ar" style="color:var(--em)">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+<p>“The best among you are those who learn the Quran and teach it.” (Sahih al-Bukhari)</p>
+</section>
+<section class="wrap" style="padding-top:0">
+<h2>Welcome to the academy</h2>
+<p>Noor e Quraan Academy is an online Quran academy. Students can begin with Nazra, improve recitation through Tajweed, memorise through Hifz, or take up deeper study in Tafseer, Hadith and the Aalima course.</p>
+<div class="grid">
+<div class="card"><h3>Online classes</h3><p>Attend from anywhere with a phone or computer and an internet connection.</p></div>
+<div class="card"><h3>Correct recitation</h3><p>Attention to makharij and the rules of Tajweed from the very first lesson.</p></div>
+<div class="card"><h3>Tarbiyah with learning</h3><p>Adab, daily duas and good character taught alongside the lessons.</p></div>
+</div></section>
+<section class="wrap" style="padding-top:0"><h2>How to join</h2>
+<ol class="steps"><li><b>Choose a course</b><br>Read about each course.</li><li><b>Send the form</b><br>Your details reach us on WhatsApp.</li><li><b>Level check</b><br>A teacher listens to your recitation.</li><li><b>Start classes</b><br>Your batch and timing are confirmed.</li></ol>
+</section></div>
+
+<div data-page="about" hidden>
+<div class="title"><div class="wrap"><h1>About Us</h1></div></div>
+<section class="wrap"><h2>Our purpose</h2>
+<p>We want every student to read the Book of Allah correctly, understand its message and live by it. The academy is planned for a community of 100 to 200 students, so that classes stay organised and each student is known by name.</p>
+<div class="grid">
+<div class="card"><h3>Mission</h3><p>Make sound Quran and Deen education reachable for students at home.</p></div>
+<div class="card"><h3>Vision</h3><p>Students who recite beautifully, act with good manners and pass on what they learn.</p></div>
+<div class="card"><h3>Method</h3><p>Small batches, regular revision (sabaq, sabqi, manzil), attendance records and updates to parents.</p></div>
+</div></section></div>
+
+<div data-page="courses" hidden>
+<div class="title"><div class="wrap"><h1>Courses</h1></div></div>
+<section class="wrap"><div class="grid" id="courseGrid"></div>
+<p style="margin-top:20px">For course duration, class timings and fees, please ask us on WhatsApp.</p></section></div>
+
+<div data-page="live-classes" hidden>
+<div class="title"><div class="wrap"><h1>Live Classes</h1></div></div>
+<section class="wrap"><p>Choose your course and join at your class time. Classes open in Google Meet or Zoom.</p>
+<div class="grid" id="liveGrid"></div></section></div>
+
+<div data-page="admission" hidden>
+<div class="title"><div class="wrap"><h1>Admission Form</h1></div></div>
+<section class="wrap"><div class="card">
+<form id="admForm">
+<label>Student name<input id="aName" required></label>
+<label>Father's or guardian's name<input id="aGuardian" required></label>
+<label>Age<input id="aAge" type="number" min="4" max="90" required></label>
+<label>Gender<select id="aGender" required><option value="">Select</option><option>Female</option><option>Male</option></select></label>
+<label>WhatsApp number<input id="aPhone" type="tel" pattern="[0-9+ ]{10,16}" required></label>
+<label>City and country<input id="aCity" required></label>
+<label>Course<select id="aCourse" required></select></label>
+<label>Preferred time<select id="aTime"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select></label>
+<label class="full">Previous Quran study (optional)<textarea id="aNote" rows="3"></textarea></label>
+<div class="full"><button class="btn" type="submit">Prepare application</button></div>
+</form>
+<div id="admOut" hidden style="margin-top:18px"><h3>One more step</h3><p id="admStatus">Your application is not sent yet. Send it to the academy on WhatsApp.</p><pre id="admText"></pre>
+<div class="row" style="justify-content:flex-start"><a class="btn" id="admSend" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn alt" id="admCopy" type="button">Copy text</button></div></div>
+</div></section></div>
+
+<div data-page="contact" hidden>
+<div class="title"><div class="wrap"><h1>Contact Us</h1></div></div>
+<section class="wrap"><div class="grid">
+<div class="card"><h3>WhatsApp</h3><p id="cPhone"></p><a class="btn" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+<div class="card"><h3>Email</h3><p id="cMail"></p></div>
+<div class="card"><h3>Class hours</h3><p id="cHours"></p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Send a message</h3>
+<form id="conForm"><label>Your name<input id="mName" required></label><label class="full">Message<textarea id="mText" rows="4" required></textarea></label>
+<div class="full"><button class="btn" type="submit">Prepare message</button></div></form>
+<p id="conOut" hidden style="margin-top:14px"><a class="btn" id="conSend" target="_blank" rel="noopener">Send on WhatsApp</a></p></div>
+</section></div>
+
+<div data-page="student-login" hidden>
+<div class="title"><div class="wrap"><h1>Student Login</h1></div></div>
+<section class="wrap"><div class="narrow card">
+<p class="note">Demo preview. Real accounts are not connected yet, so no password is needed.</p>
+<form data-demo="sView"><label>Student ID<input id="sId" value="DEMO-STUDENT" readonly></label><button class="btn">Open demo portal</button></form></div>
+<div id="sView" hidden style="margin-top:24px"><h2>Demo student portal</h2><div class="grid">
+<div class="card"><h3>Today's class</h3><p>Tajweed, 6:00 PM<br>Topic: Noon Sakin rules</p></div>
+<div class="card"><h3>Attendance</h3><span class="num">92%</span><div class="meter"><i style="width:92%"></i></div></div>
+<div class="card"><h3>Homework</h3><p>Revise Surah Al-Mulk, ayat 1 to 10.</p></div></div></div>
+</section></div>
+
+<div data-page="teacher-login" hidden>
+<div class="title"><div class="wrap"><h1>Teacher Login</h1></div></div>
+<section class="wrap"><div class="narrow card">
+<p class="note">Demo preview. Real accounts are not connected yet, so no password is needed.</p>
+<form data-demo="tView"><label>Teacher ID<input id="tId" value="DEMO-TEACHER" readonly></label><button class="btn">Open demo portal</button></form></div>
+<div id="tView" hidden style="margin-top:24px"><h2>Demo attendance sheet</h2><p>Tick who is present.</p>
+<div class="card scroll"><table><thead><tr><th>Student</th><th>Lesson</th><th>Present</th></tr></thead><tbody id="tRows"></tbody></table></div>
+<p id="tCount" style="margin-top:10px"></p></div>
+</section></div>
+
+<div data-page="admin" hidden>
+<section class="wrap" style="padding-block:20px">
+<div class="card narrow" id="loginBox"><h2>Admin Login</h2><form id="loginForm"><label>Email<input id="lEmail" type="email" autocomplete="username" required></label><label>Password<input id="lPass" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Login</button></form><p id="loginMsg" role="status"></p></div>
+<div id="panel" hidden>
+<div class="greet"><p class="ar" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><h2>Super Admin</h2><p id="today"></p></div>
+<p style="text-align:right;margin:10px 0"><button class="btn alt mini" id="logout" type="button">Logout</button></p>
+<p class="note" id="adminMsg" hidden></p>
+<div class="grid" id="counts"></div>
+<div class="sec"><h2>Aaj ka schedule</h2></div><div class="slider" id="slots"></div>
+<div class="sec"><h2>Aapki classes</h2><button class="btn" id="newBtn" type="button">+ Nayi class</button></div>
+<div class="card" id="newBox" hidden style="margin-bottom:14px"><form id="newForm"><label>Class ka naam<input id="nName" required></label><label>Ustad<input id="nTeacher" required></label><label>Waqt<input id="nTime" type="time" required></label><label>Section<select id="nSec"><option>Female Section</option><option>Male Section</option></select></label><label class="full">Meet ya Zoom link<input id="nLink" type="url" placeholder="https://"></label><fieldset class="full" style="border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px"><legend>Din</legend><label style="display:flex;gap:4px"><input type="checkbox" id="d0" style="width:auto" checked>Sun</label><label style="display:flex;gap:4px"><input type="checkbox" id="d1" style="width:auto" checked>Mon</label><label style="display:flex;gap:4px"><input type="checkbox" id="d2" style="width:auto" checked>Tue</label><label style="display:flex;gap:4px"><input type="checkbox" id="d3" style="width:auto" checked>Wed</label><label style="display:flex;gap:4px"><input type="checkbox" id="d4" style="width:auto" checked>Thu</label><label style="display:flex;gap:4px"><input type="checkbox" id="d5" style="width:auto" checked>Fri</label><label style="display:flex;gap:4px"><input type="checkbox" id="d6" style="width:auto" checked>Sat</label></fieldset><div class="full"><button class="btn" type="submit">Class save karein</button></div></form></div>
+<input id="find" type="search" placeholder="Class ya talib e ilm talash karein" aria-label="Talash" style="margin-bottom:14px"><div id="rooms"></div>
+<div class="sec"><h2>Dakhle ki darkhwastein</h2></div><div id="admList"></div>
+<div class="sec"><h2>Talaba</h2></div><div class="card"><form id="stuForm"><label>Naam<input id="sName" required maxlength="90"></label><label>Course<select id="sCourse"><option>Aalima</option><option>Saniya Jamat</option><option>Tajweed</option><option>Hifz</option><option>Nazra</option><option>Tafseer</option><option>Muballigha</option><option>40 Hadith</option></select></label><label>WhatsApp number<input id="sPhone" type="tel"></label><div class="full"><button class="btn" type="submit">Talib e ilm jodein</button></div></form></div>
+<p style="margin:14px 0 6px"><label>Haziri ki tareekh<input id="attDate" type="date"></label></p>
+<div class="card scroll"><table><thead><tr><th>Haazir</th><th>Naam</th><th>Course</th><th>WhatsApp</th><th>Is mahine ki fees</th><th></th></tr></thead><tbody id="stuList"></tbody></table></div>
+<div class="sec"><h2>Ustad</h2></div><div class="card"><form id="teaForm"><label>Naam<input id="tName" required maxlength="90"></label><label>Course<select id="tCourse"><option>Aalima</option><option>Saniya Jamat</option><option>Tajweed</option><option>Hifz</option><option>Nazra</option><option>Tafseer</option><option>Muballigha</option><option>40 Hadith</option></select></label><label>WhatsApp number<input id="tPhone" type="tel"></label><div class="full"><button class="btn" type="submit">Ustad jodein</button></div></form></div>
+<div class="card scroll" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Course</th><th>WhatsApp</th><th></th></tr></thead><tbody id="teaList"></tbody></table></div>
+</div></section></div>
+</main>
+
+<footer><div class="wrap"><p><b>Noor e Quraan Academy</b><br>Online Quran and Islamic studies</p><p class="ar" lang="ar">رَبِّ زِدْنِي عِلْمًا</p><p><a href="#courses">Courses</a> · <a href="#admission">Admission</a> · <a href="#contact">Contact</a></p></div></footer>
+<a class="wa" data-wa target="_blank" rel="noopener" aria-label="Contact on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5 14c-.2.6-1.2 1.2-1.8 1.2-.5.1-1 .2-3.400-.7-2.900-1.1-4.700-4.100-4.800-4.300s-1.100-1.500-1.100-2.900 .7-2 1-2.300.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.3 0 .5l-.4.500c-.100.100-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500s.5.100.6-.1l.8-1c.2-.300.4-.200.6-.100l1.900.9c.3.100.5.200.5.300.1.100.1.700-.2 1.300z"/></svg>WhatsApp</a>
+
+<div class="modal" id="pop" hidden><div class="pop" role="dialog" aria-modal="true" aria-label="Admissions open">
+<span class="chip" style="background:#e3f5ec;color:var(--deep)">ADMISSIONS OPEN</span><h2 style="margin-top:14px">Assalamu Alaikum! &#127769;</h2>
+<p>Ask us about courses, class timings and fees.</p><a class="btn" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a><button class="link" id="popClose" type="button">Maybe later</button></div></div>
+
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const ACADEMY={
+  whatsapp:"918279409447",  // country code + number, digits only
+  email:"",
+  hours:""
+};
+// ==================================
+const courses=[
+["Aalima","عالمة","A structured course for women and girls in Arabic, Quran, Hadith and Fiqh."],
+["Saniya Jamat","ثانية","Second year class, building on first year Arabic grammar and Islamic studies."],
+["Tajweed","تجويد","Learn makharij, sifaat and the rules of correct recitation."],
+["Hifz","حفظ","Memorise the Quran with daily lessons and steady revision."],
+["Nazra","ناظرة","Read the Quran by sight, starting from the Qaida."],
+["Tafseer","تفسير","Understand the meaning and context of the verses."],
+["Muballigha","مبلغة","Training for women to convey the message of Deen with knowledge and wisdom."],
+["40 Hadith","الأربعون","Memorise and understand forty selected sayings of the Prophet ﷺ."]];
+const $=id=>document.getElementById(id);
+courses.forEach(([n,a,d])=>{
+  $("courseGrid").insertAdjacentHTML("beforeend",`<article class="card course"><p class="ar" lang="ar">${a}</p><h3>${n}</h3><p>${d}</p><button class="btn" data-course="${n}">Apply</button></article>`);
+  $("aCourse").add(new Option(n));
+});
+$("aCourse").insertAdjacentHTML("afterbegin",'<option value="" selected>Select a course</option>');
+$("courseGrid").addEventListener("click",e=>{const c=e.target.dataset.course;if(c){$("aCourse").value=c;location.hash="admission";}});
+
+const waUrl=t=>"https://wa.me/"+ACADEMY.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=waUrl("Assalamu alaikum, mujhe Noor e Quraan Academy ke baare mein maloomat chahiye."));
+$("cPhone").textContent=ACADEMY.whatsapp?"+91 8279-409447":"Number will be added soon";
+$("cMail").textContent=ACADEMY.email||"Email will be added soon";
+$("cHours").textContent=ACADEMY.hours||"Ask us on WhatsApp";
+
+$("admForm").addEventListener("submit",e=>{e.preventDefault();
+  const v=i=>$(i).value.trim();
+  const t=`Dakhla darkhwast, Noor e Quraan Academy\nNaam: ${v("aName")}\nSarparast: ${v("aGuardian")}\nUmar: ${v("aAge")}\nJins: ${v("aGender")}\nWhatsApp: ${v("aPhone")}\nSheher: ${v("aCity")}\nCourse: ${v("aCourse")}\nWaqt: ${v("aTime")}\nPehle ki padhai: ${v("aNote")||"Kuch nahi"}`;
+  $("admText").textContent=t;$("admSend").href=waUrl(t);$("admOut").hidden=false;$("admOut").scrollIntoView({behavior:"smooth"});
+});
+$("admCopy").onclick=()=>{const b=$("admCopy");(navigator.clipboard?navigator.clipboard.writeText($("admText").textContent):Promise.reject()).then(()=>b.textContent="Copied",()=>{getSelection().selectAllChildren($("admText"));b.textContent="Text selected, copy it"});};
+$("conForm").addEventListener("submit",e=>{e.preventDefault();$("conSend").href=waUrl(`Assalamu alaikum, mera naam ${$("mName").value} hai.\n${$("mText").value}`);$("conOut").hidden=false;});
+
+document.querySelectorAll("[data-demo]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();$(f.dataset.demo).hidden=false;$(f.dataset.demo).scrollIntoView({behavior:"smooth"});}));
+["A","B","C","D"].forEach((s,i)=>$("tRows").insertAdjacentHTML("beforeend",`<tr><td>Sample Student ${s}</td><td>${["Qaida","Nazra","Hifz","Tajweed"][i]}</td><td><input type="checkbox" id="p${i}" style="width:20px;height:20px" aria-label="Sample Student ${s} present"></td></tr>`));
+const count=()=>$("tCount").textContent=document.querySelectorAll("#tRows input:checked").length+" of 4 present";
+$("tRows").onchange=count;count();
+const L={en:{},rom:{badge:"DAKHLE JAARI HAIN",h1:"Duniya mein kahin se bhi",h2:"online Deen seekhein",sub:"Apne ghar se Quran aur Islami courses, aise ustad ke saath jo har sabaq sunte hain.",join:"Dakhla lein",more:"Courses dekhein",t1:"8 Islami courses",t2:"Live online classes",t3:"WhatsApp par aasan dakhla"},ur:{badge:"داخلے جاری ہیں",h1:"دنیا میں کہیں سے بھی",h2:"آن لائن دین سیکھیں",sub:"اپنے گھر سے قرآن اور اسلامی کورسز، ایسی استاد کے ساتھ جو ہر سبق سنتی ہیں۔",join:"داخلہ لیں",more:"کورسز دیکھیں",t1:"8 اسلامی کورسز",t2:"لائیو آن لائن کلاسز",t3:"واٹس ایپ پر آسان داخلہ"},
+hi:{badge:"दाख़िले जारी हैं",h1:"दुनिया में कहीं से भी",h2:"ऑनलाइन दीन सीखें",sub:"अपने घर से क़ुरान और इस्लामी कोर्स, ऐसे उस्ताद के साथ जो हर सबक़ सुनते हैं।",join:"दाख़िला लें",more:"कोर्स देखें",t1:"8 इस्लामी कोर्स",t2:"लाइव ऑनलाइन क्लास",t3:"WhatsApp पर आसान दाख़िला"}};
+document.querySelectorAll("[data-t]").forEach(e=>L.en[e.dataset.t]=e.textContent);
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{const l=b.dataset.lang;
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=L[l][e.dataset.t];e.lang=l;e.dir=l==="ur"?"rtl":"ltr";});
+  document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x===b));setLang(l);location.hash="home";});
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+if(!store.get("popSeen"))$("pop").hidden=false;
+const closePop=()=>{$("pop").hidden=true;store.set("popSeen","1")};
+$("popClose").onclick=closePop;$("pop").onclick=e=>{if(e.target===$("pop")||e.target.closest("a"))closePop()};
+
+const now=new Date();let hijri="";try{hijri=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now)+" · "}catch(e){}
+$("today").textContent=hijri+now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+
+const RU={"Home": "Home", "About Us": "Hamare Baare Mein", "Courses": "Courses", "Live Classes": "Live Classes", "Admission": "Dakhla", "Contact Us": "Rabta Karein", "Contact": "Rabta", "Student Login": "Student Login", "Teacher Login": "Ustad Login", "Admin": "Admin", "ONLINE ISLAMIC INSTITUTE": "ONLINE ISLAMIC IDARA", "“The best among you are those who learn the Quran and teach it.” (Sahih al-Bukhari)": "“Tum mein behtareen woh hai jo Quran seekhe aur sikhaye.” (Sahih al-Bukhari)", "Welcome to the academy": "Academy mein khush aamdeed", "Noor e Quraan Academy is an online Quran academy. Students can begin with Nazra, improve recitation through Tajweed, memorise through Hifz, or take up deeper study in Tafseer, Hadith and the Aalima course.": "Noor e Quraan Academy ek online Quran academy hai. Talaba Nazra se shuruaat kar sakte hain, Tajweed se tilawat behtar kar sakte hain, Hifz kar sakte hain, ya Tafseer, Hadith aur Aalima course mein gehri padhai kar sakte hain.", "Online classes": "Online classes", "Attend from anywhere with a phone or computer and an internet connection.": "Phone ya computer aur internet se kahin se bhi class mein shamil hon.", "Correct recitation": "Sahi tilawat", "Attention to makharij and the rules of Tajweed from the very first lesson.": "Pehle sabaq se hi makharij aur Tajweed ke qawaid par tawajjo.", "Tarbiyah with learning": "Taleem ke saath tarbiyat", "Adab, daily duas and good character taught alongside the lessons.": "Sabaq ke saath adab, rozana ki duaein aur achhe akhlaq bhi sikhaye jaate hain.", "How to join": "Dakhla kaise lein", "Choose a course": "Course chunein", "Read about each course.": "Har course ke baare mein padhein.", "Send the form": "Form bhejein", "Your details reach us on WhatsApp.": "Aapki details WhatsApp par hum tak pahunchti hain.", "Level check": "Level check", "A teacher listens to your recitation.": "Ustad aapki tilawat sunte hain.", "Start classes": "Class shuru karein", "Your batch and timing are confirmed.": "Aapka batch aur timing tay ho jaata hai.", "Our purpose": "Hamara maqsad", "We want every student to read the Book of Allah correctly, understand its message and live by it. The academy is planned for a community of 100 to 200 students, so that classes stay organised and each student is known by name.": "Hum chahte hain ke har talib e ilm Allah ki Kitab sahi padhe, uska paigham samjhe aur us par amal kare. Academy 100 se 200 talaba ke liye banayi gayi hai, taake classes munazzam rahein aur har talib e ilm par tawajjo di ja sake.", "Mission": "Mission", "Make sound Quran and Deen education reachable for students at home.": "Sahi Quran aur Deen ki taleem ghar baithe talaba tak pahunchana.", "Vision": "Nazariya", "Students who recite beautifully, act with good manners and pass on what they learn.": "Aise talaba jo khoobsurat tilawat karein, achhe akhlaq apnayein aur seekha hua aage pahunchayein.", "Method": "Tareeqa", "Small batches, regular revision (sabaq, sabqi, manzil), attendance records and updates to parents.": "Chhote batch, baqaida dohrai (sabaq, sabqi, manzil), haziri ka record aur walidain ko khabar.", "A structured course for women and girls in Arabic, Quran, Hadith and Fiqh.": "Khawateen aur ladkiyon ke liye Arabi, Quran, Hadith aur Fiqh ka munazzam course.", "Second year class, building on first year Arabic grammar and Islamic studies.": "Doosre saal ki class, pehle saal ki Arabi grammar aur Islami taleem ko aage badhati hai.", "Learn makharij, sifaat and the rules of correct recitation.": "Makharij, sifaat aur sahi tilawat ke qawaid seekhein.", "Memorise the Quran with daily lessons and steady revision.": "Rozana sabaq aur baqaida dohrai ke saath Quran hifz karein.", "Read the Quran by sight, starting from the Qaida.": "Qaida se shuru karke Quran dekh kar padhna seekhein.", "Understand the meaning and context of the verses.": "Aayaat ka matlab aur shaan e nuzool samjhein.", "Training for women to convey the message of Deen with knowledge and wisdom.": "Khawateen ke liye ilm aur hikmat ke saath Deen ka paigham pahunchane ki tarbiyat.", "Memorise and understand forty selected sayings of the Prophet ﷺ.": "Nabi ﷺ ki chalees muntakhab hadeesein yaad karein aur samjhein.", "Apply": "Dakhla lein", "For course duration, class timings and fees, please ask us on WhatsApp.": "Course ki muddat, class timing aur fees ke liye WhatsApp par poochhein.", "Choose your course and join at your class time. Classes open in Google Meet or Zoom.": "Apna course chunein aur class ke waqt join karein. Class Google Meet ya Zoom mein khulegi.", "Timing will be announced": "Timing jald batayi jayegi", "Join live class": "Live class join karein", "Join link coming soon": "Join link jald aayega", "Admission Form": "Dakhla Form", "Student name": "Talib e ilm ka naam", "Father's or guardian's name": "Walid ya sarparast ka naam", "Age": "Umar", "Gender": "Jins", "Select": "Chunein", "Female": "Khatoon", "Male": "Mard", "WhatsApp number": "WhatsApp number", "City and country": "Sheher aur mulk", "Course": "Course", "Select a course": "Course chunein", "Preferred time": "Pasandeeda waqt", "Morning": "Subah", "Afternoon": "Dopahar", "Evening": "Shaam", "Night": "Raat", "Previous Quran study (optional)": "Pehle Quran kitna padha hai (zaroori nahi)", "Prepare application": "Darkhwast tayyar karein", "One more step": "Ek qadam aur", "Your application is not sent yet. Send it to the academy on WhatsApp.": "Aapki darkhwast abhi bheji nahi gayi. Ise WhatsApp par academy ko bhejein.", "Send on WhatsApp": "WhatsApp par bhejein", "Copy text": "Text copy karein", "Copied": "Copy ho gaya", "Text selected, copy it": "Text select ho gaya, copy karein", "Chat on WhatsApp": "WhatsApp par baat karein", "Email": "Email", "Class hours": "Class ke auqaat", "Email will be added soon": "Email jald jodi jayegi", "Ask us on WhatsApp": "WhatsApp par poochhein", "Send a message": "Paigham bhejein", "Your name": "Aapka naam", "Message": "Paigham", "Prepare message": "Paigham tayyar karein", "Demo preview. Real accounts are not connected yet, so no password is needed.": "Yeh demo hai. Asli accounts abhi jude nahi hain, isliye password ki zaroorat nahi.", "Student ID": "Student ID", "Teacher ID": "Ustad ID", "Open demo portal": "Demo portal kholein", "Demo student portal": "Demo student portal", "Today's class": "Aaj ki class", "Tajweed, 6:00 PM": "Tajweed, 6:00 PM", "Topic: Noon Sakin rules": "Mauzu: Noon Sakin ke qawaid", "Attendance": "Haziri", "Homework": "Ghar ka kaam", "Revise Surah Al-Mulk, ayat 1 to 10.": "Surah Al-Mulk ki aayat 1 se 10 dohrayein.", "Demo attendance sheet": "Demo haziri sheet", "Tick who is present.": "Jo haazir hain un par tick karein.", "Student": "Talib e ilm", "Lesson": "Sabaq", "Present": "Haazir", "Today's schedule": "Aaj ka schedule", "Your classrooms": "Aapki classes", "+ Create new": "+ Nayi class", "Demo. Classes you add are saved only in this browser. Students will not see them, and there is no password yet.": "Yeh demo hai. Aap jo class jodenge woh sirf isi browser mein save hogi. Talaba ko nazar nahi aayegi, aur abhi password nahi hai.", "Class name": "Class ka naam", "Teacher": "Ustad", "Time": "Waqt", "Section": "Section", "Female Section": "Khawateen Section", "Male Section": "Mardon ka Section", "Students": "Talaba ki tadaad", "Meet or Zoom link": "Meet ya Zoom link", "Days": "Din", "Save class": "Class save karein", "Search classes": "Class talash karein", "No link yet": "Abhi link nahi", "No classes today.": "Aaj koi class nahi.", "No classes found. Use Create new to add one.": "Koi class nahi mili. Nayi class se jodein.", "Live now": "Abhi live", "Manage": "Intezaam", "Delete class": "Class hatayein", "Tap again to delete": "Hatane ke liye dobara dabayein", "Online Quran and Islamic studies": "Online Quran aur Islami taleem", "ADMISSIONS OPEN": "DAKHLE JAARI HAIN", "Ask us about courses, class timings and fees.": "Courses, class timing aur fees ke baare mein poochhein.", "Maybe later": "Baad mein"};
+let LANG="rom";const seen=new WeakMap();
+const roman=k=>RU[k]||k.replace(/^(\d+) students$/,"$1 talaba").replace(/^(\d+) of (\d+) present$/,"$2 mein se $1 haazir");
+function trNode(n){
+  if(n.parentElement&&n.parentElement.closest("script,style"))return;
+  let r=seen.get(n);if(!r||n.nodeValue!==r.out)r={src:n.nodeValue};
+  const k=r.src.trim();r.out=LANG==="en"||!k?r.src:r.src.replace(k,()=>roman(k));
+  seen.set(n,r);if(n.nodeValue!==r.out)n.nodeValue=r.out;
+}
+function walk(root){if(root.nodeType===3)return trNode(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))trNode(n);}
+function setLang(l){LANG=l;walk(document.body);
+  document.querySelectorAll("[placeholder],input[aria-label]").forEach(e=>{const a=e.hasAttribute("placeholder")?"placeholder":"aria-label";e.dataset.src=e.dataset.src||e.getAttribute(a);e.setAttribute(a,l==="en"?e.dataset.src:roman(e.dataset.src));});}
+document.querySelectorAll("option").forEach(o=>o.setAttribute("value",o.value));
+new MutationObserver(ms=>ms.forEach(m=>m.type==="characterData"?trNode(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=L.rom[e.dataset.t]);
+setLang("rom");
+
+function route(){
+  let h=location.hash.slice(1);if(!document.querySelector(`[data-page="${CSS.escape(h)}"]`))h="home";
+  document.querySelectorAll("[data-page]").forEach(p=>p.hidden=p.dataset.page!==h);
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  $("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false");scrollTo(0,0);
+}
+$("menu").onclick=()=>$("menu").setAttribute("aria-expanded",$("nav").classList.toggle("open"));
+addEventListener("hashchange",route);route();
+</script>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/10.12.2/";
+const fail=()=>{$("loginMsg").textContent="Server se rabta nahi ho paya. Internet check karke page dobara kholein.";$("liveGrid").innerHTML="<p>Classes abhi load nahi ho paayin.</p>";};
+try{
+const [{initializeApp},A,F]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+const app=initializeApp({apiKey:"AIzaSyCLVJwO64mYX_FBP00TpMyb07Bk5IL6W_g",authDomain:"noor-e-quraan-academy.firebaseapp.com",projectId:"noor-e-quraan-academy",storageBucket:"noor-e-quraan-academy.firebasestorage.app",messagingSenderId:"416305360309",appId:"1:416305360309:web:9190cc9871bfca1b4bbdfc"});
+const auth=A.getAuth(app),db=F.getFirestore(app);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const t12=t=>{const[h,m]=String(t).split(":");return (h%12||12)+":"+m+" "+(h<12?"AM":"PM")};
+const isLive=r=>{const n=new Date(),[h,m]=String(r.time).split(":"),d=n.getHours()*60+n.getMinutes()-(h*60+ +m);return (r.days||[]).includes(n.getDay())&&d>=0&&d<60};
+const join=(r,label)=>/^https:\/\//.test(r.link)?`<a class="btn" target="_blank" rel="noopener" href="${esc(r.link)}">${label}</a>`:`<span class="small" style="color:inherit">Abhi link nahi</span>`;
+const data={classes:[],admissions:[],students:[],teachers:[]};
+let present=[],unsub=[],unsubDay=null;
+const oops=e=>{$("adminMsg").textContent=e.code==="permission-denied"?"Ijazat nahi mili. Yeh account admin nahi hai, ya Firestore rules mein UID sahi nahi lagi.":"Kaam nahi hua: "+(e.code||e.message);$("adminMsg").hidden=false;};
+
+// public: live classes
+F.onSnapshot(F.collection(db,"classes"),s=>{
+  data.classes=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+  $("liveGrid").innerHTML=data.classes.map(r=>`<div class="card"><h3>${esc(r.name)}</h3><p>${esc(r.teacher)}<br>${(r.days||[]).map(d=>DAYS[d]).join(", ")} · ${t12(r.time)}</p>${isLive(r)?'<p><span class="live">Abhi live</span></p>':""}${join(r,"Live class join karein")}</div>`).join("")||"<p>Abhi koi class nahi jodi gayi.</p>";
+  draw();
+},()=>{$("liveGrid").innerHTML="<p>Classes abhi load nahi ho paayin.</p>";});
+
+// public: admission form is also saved
+$("admForm").addEventListener("submit",async()=>{
+  const v=i=>$(i).value.trim(),p=$("admStatus");
+  p.textContent="Darkhwast save ho rahi hai...";
+  try{
+    await F.addDoc(F.collection(db,"admissions"),{name:v("aName"),guardian:v("aGuardian"),age:v("aAge"),gender:v("aGender"),phone:v("aPhone"),city:v("aCity"),course:v("aCourse"),time:v("aTime"),note:v("aNote"),at:F.serverTimestamp()});
+    p.textContent="Darkhwast academy tak pahunch gayi. Jaldi jawab ke liye WhatsApp par bhi bhej dein.";
+  }catch(e){p.textContent="Darkhwast save nahi hui. Ise WhatsApp par academy ko bhejein.";}
+});
+
+// admin login / logout
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginMsg").textContent="Login ho raha hai...";
+  try{await A.signInWithEmailAndPassword(auth,$("lEmail").value.trim(),$("lPass").value);$("loginMsg").textContent="";$("lPass").value="";}
+  catch(err){$("loginMsg").textContent=err.code==="auth/network-request-failed"?"Internet check karein.":err.code==="auth/too-many-requests"?"Bahut baar koshish hui. Thodi der baad try karein.":"Email ya password sahi nahi.";}};
+$("logout").onclick=()=>A.signOut(auth);
+
+const day=()=>$("attDate").value;
+function watchDay(){if(unsubDay)unsubDay();present=[];draw();
+  unsubDay=F.onSnapshot(F.doc(db,"attendance",day()),d=>{present=d.data()?.present||[];draw();},oops);}
+A.onAuthStateChanged(auth,user=>{
+  unsub.forEach(u=>u());unsub=[];if(unsubDay){unsubDay();unsubDay=null;}
+  data.admissions=[];data.students=[];data.teachers=[];present=[];
+  $("loginBox").hidden=!!user;$("panel").hidden=!user;$("adminMsg").hidden=true;
+  if(user){
+    for(const n of ["admissions","students","teachers"])unsub.push(F.onSnapshot(F.collection(db,n),s=>{data[n]=s.docs.map(d=>({id:d.id,...d.data()}));draw();},oops));
+    watchDay();
+  }
+  draw();
+});
+$("attDate").value=new Date().toLocaleDateString("en-CA");
+$("attDate").onchange=()=>{if(auth.currentUser&&day())watchDay()};
+
+const del=(c,id)=>`<button class="btn alt mini" type="button" data-del="${c}/${esc(id)}">Hatayein</button>`;
+function draw(){
+  const {classes,admissions,students,teachers}=data;
+  $("counts").innerHTML=[[students.length,"Talaba"],[teachers.length,"Ustad"],[classes.length,"Classes"],[admissions.length,"Nayi darkhwastein"]].map(([n,l])=>`<div class="card"><span class="num">${n}</span>${l}</div>`).join("");
+  const today=classes.filter(r=>(r.days||[]).includes(new Date().getDay()));
+  $("slots").innerHTML=today.map(r=>`<div class="slot"><b>${esc(r.name)}</b>${esc(r.teacher)} ${isLive(r)?'<span class="live">LIVE</span>':""}<div class="foot"><span>${t12(r.time)}</span>${join(r,"Go Live")}</div></div>`).join("")||"<p>Aaj koi class nahi.</p>";
+  const q=$("find").value.toLowerCase(),has=t=>String(t).toLowerCase().includes(q);
+  $("rooms").innerHTML=classes.filter(r=>has(r.name+" "+r.teacher)).map(r=>`<article class="card room"><h3>${esc(r.name)}</h3>${esc(r.teacher)}<div class="tags"><span class="chip">${esc(r.sec)}</span></div><p class="small">${(r.days||[]).map(d=>DAYS[d]).join(", ")} · ${t12(r.time)}</p><button class="btn alt mini" type="button" data-edit="${esc(r.id)}">Badlein</button> ${del("classes",r.id)}</article>`).join("")||"<p>Koi class nahi. Nayi class se jodein.</p>";
+  $("admList").innerHTML=admissions.map(a=>`<div class="card room"><h3>${esc(a.name)}</h3><p class="small">${esc(a.course)} · ${esc(a.gender)} · Umar ${esc(a.age)}<br>Sarparast: ${esc(a.guardian)} · ${esc(a.city)}<br>WhatsApp: ${esc(a.phone)} · ${esc(a.time)}<br>${esc(a.note)}</p><button class="btn mini" type="button" data-admit="${esc(a.id)}">Dakhla dein</button> ${del("admissions",a.id)}</div>`).join("")||"<p>Koi nayi darkhwast nahi.</p>";
+  $("stuList").innerHTML=students.filter(s=>has(s.name+" "+s.course)).map(s=>`<tr><td><input type="checkbox" class="tick" data-att="${esc(s.id)}" ${present.includes(s.id)?"checked":""} aria-label="Haazir"></td><td>${esc(s.name)}</td><td>${esc(s.course)}</td><td>${esc(s.phone)}</td><td><button class="btn alt mini" type="button" data-fee="${esc(s.id)}">${s.feeMonth===new Date().toLocaleDateString("en-CA").slice(0,7)?"Jama ✓":"Baaki"}</button></td><td>${del("students",s.id)}</td></tr>`).join("")||'<tr><td colspan="6">Abhi koi talib e ilm nahi.</td></tr>';
+  $("teaList").innerHTML=teachers.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.course)}</td><td>${esc(t.phone)}</td><td>${del("teachers",t.id)}</td></tr>`).join("")||'<tr><td colspan="4">Abhi koi ustad nahi.</td></tr>';
+}
+$("find").oninput=draw;
+
+let editing=null;
+const openForm=r=>{editing=r?r.id:null;$("newForm").reset();if(r){$("nName").value=r.name;$("nTeacher").value=r.teacher;$("nTime").value=r.time;$("nSec").value=r.sec;$("nLink").value=r.link||"";DAYS.forEach((_,i)=>$("d"+i).checked=(r.days||[]).includes(i));}$("newBox").hidden=false;$("newBox").scrollIntoView();};
+$("newBtn").onclick=()=>$("newBox").hidden?openForm():$("newBox").hidden=true;
+$("newForm").onsubmit=async e=>{e.preventDefault();
+  const r={name:$("nName").value,teacher:$("nTeacher").value,time:$("nTime").value,sec:$("nSec").value,link:$("nLink").value.trim(),days:DAYS.map((_,i)=>i).filter(i=>$("d"+i).checked)};
+  try{await (editing?F.setDoc(F.doc(db,"classes",editing),r):F.addDoc(F.collection(db,"classes"),r));$("newBox").hidden=true;}catch(err){oops(err)}};
+const person=(form,coll,read)=>$(form).onsubmit=async e=>{e.preventDefault();try{await F.addDoc(F.collection(db,coll),read());$(form).reset();}catch(err){oops(err)}};
+person("stuForm","students",()=>({name:$("sName").value,course:$("sCourse").value,phone:$("sPhone").value}));
+person("teaForm","teachers",()=>({name:$("tName").value,course:$("tCourse").value,phone:$("tPhone").value}));
+
+$("panel").addEventListener("click",async e=>{const b=e.target.closest("button,input.tick");if(!b)return;const d=b.dataset;
+  try{
+    if(d.del){if(!d.sure){d.sure=1;b.textContent="Dobara dabayein";return}await F.deleteDoc(F.doc(db,...d.del.split("/")));}
+    else if(d.edit)openForm(data.classes.find(c=>c.id===d.edit));
+    else if(d.admit){const a=data.admissions.find(x=>x.id===d.admit);await F.addDoc(F.collection(db,"students"),{name:a.name,course:a.course,phone:a.phone});await F.deleteDoc(F.doc(db,"admissions",a.id));}
+    else if(d.fee){const s=data.students.find(x=>x.id===d.fee),m=new Date().toLocaleDateString("en-CA").slice(0,7);await F.updateDoc(F.doc(db,"students",s.id),{feeMonth:s.feeMonth===m?"":m});}
+    else if(d.att){await F.setDoc(F.doc(db,"attendance",day()),{present:b.checked?F.arrayUnion(d.att):F.arrayRemove(d.att)},{merge:true});}
+  }catch(err){oops(err)}});
+}catch(e){console.error(e);fail();}
+</script>
+</body>
+</html>
